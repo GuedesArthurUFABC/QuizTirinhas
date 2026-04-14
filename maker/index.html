@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="author"   content="Arthur N. Guedes"/>
+    <meta name="keywords" content="Accessibility,Comics,Educational,Language,Learning"/>
+    <!meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="preconnect"   href="https://fonts.googleapis.com">
+    <link rel="preconnect"   href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"   href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet"   href="../style.css">
+    <style>
+        input    { display: block; }
+        label    { display: block; }
+        select   { display: block; }
+        textarea { display: block; }
+        form { caret-color: black;}
+        #comicStrip svg polygon[aria-selected="false"] { cursor:default; }
+    </style>
+    <script src="../common.js"></script>
+    <title> Criador de Tirinhas </title>
+    <script>
+        document.addEventListener("DOMContentLoaded", () =>
+        {
+            document.querySelectorAll("input, textarea, select").forEach(e => e.addEventListener("input", updateData));
+            document.querySelectorAll("select.lang").forEach(e =>
+            {
+                for(const [k, v] of Object.entries(langcodes))
+                {
+                    let opt = document.createElement("option");
+                    opt.value = k;
+                    opt.innerHTML = v;
+                    e.appendChild(opt);
+                }
+            });
+
+            document.querySelectorAll("form fieldset").forEach(createCloneButtons);
+        });
+
+        function createCloneButtons(e)
+        {
+            let button = document.createElement("button");
+            button.setAttribute("type", "button");
+            button.classList.add("comicStyle");
+            button.innerHTML = '+';
+            button.addEventListener("click", cloneBtn);
+            e.insertAdjacentElement("beforeend", button);
+
+            button = button.cloneNode();
+            button.innerHTML = '−';
+            button.addEventListener("click", cloneBtn);
+            e.insertAdjacentElement("beforeend", button);
+        }
+
+        function createAnswers()
+        {
+            let langs = Array.from(document.querySelectorAll("fieldset[name='langs'] > select")).map(e => e.value);
+            let answers = document.querySelector("fieldset[name='answers']");
+            
+            console.log(langs)
+
+            answers.querySelectorAll("label").forEach(e => {
+                let size = e.getAttribute("size");
+                let name = e.getAttribute("name");
+
+                if(!langs.includes(name))
+                    e.remove();
+            });
+
+            langs.forEach(l => {
+                let lb = document.createElement("label");
+                lb.innerHTML = langcodes[l];
+
+                for(let i = 0; i < 4; i++)
+                    lb.appendChild(document.createElement("textarea"));
+            
+                let fs = document.createElement("fieldset");
+                fs.appendChild(lb);
+                answers.appendChild(fs);
+            });
+        }
+
+        var imgbloburl
+        function onLoadImgFile(e)
+        {
+            imgbloburl = URL.createObjectURL(e.target.files[0]);
+        }
+
+        async function updateData(event)
+        {
+            let json = Form2JSON(document.querySelector("form"));
+            document.querySelectorAll("div[name='answers']").forEach(e => {
+                
+            });
+            json["langs"].forEach((e, i) => {
+
+            });
+            await updateJSONData(Form2JSON(document.querySelector("form")), imgbloburl);
+            document.querySelector("pre").innerHTML = JSON.stringify(jsonData, null, 2);
+
+            let polys = document.querySelectorAll("polygon");
+            document.querySelectorAll("textarea[name='coords']").forEach((e, i) => {
+                e.setAttribute("aria-selected", poly == e);
+                polys[i].setAttribute("aria-selected", poly == e);
+            });
+
+            if(event.target.parentNode
+            && event.target.parentNode.getAttribute("name") == "langs")
+            {
+                console.log("Lang changed!");
+                let texts = jsonData.texts.slice();
+                let answerNodes = document.querySelectorAll("div[name=answers]");
+        
+                jsonData.texts.forEach(t => t.answers = {});
+                answerNodes.forEach(an => an.innerHTML = "");
+
+                jsonData.texts.forEach((t, i) =>
+                    jsonData.langs.forEach(lang =>{
+                        t.answers[lang] = texts[i].answers[lang] ?? [];
+                        let label = document.createElement("label");
+                        label.innerHTML = langcodes[lang];
+                        answerNodes[i].appendChild(label);
+
+                        let fieldset = document.createElement("fieldset");
+                        fieldset.setAttribute("name", lang);
+                        for(let i = 0; i < Math.max(t.answers[lang].length, 3); i++)
+                        {
+                            let textarea = document.createElement("textarea");
+                            textarea.value = t.answers[lang][i] ?? "";
+                            textarea.setAttribute("cols", 60);
+                            textarea.addEventListener("input", updateData);
+                            fieldset.appendChild(textarea);
+                        }
+
+                        createCloneButtons(fieldset);
+                        answerNodes[i].appendChild(fieldset);
+                    })
+                );
+            }
+        }
+
+        function Form2JSON(elem)
+        {
+            switch(elem.tagName)
+            {
+                case "INPUT":
+                case "SELECT":
+                case "TEXTAREA": return elem.value != "" ? elem.value : null;
+                case "FIELDSET": return Array.from(elem.children).map(Form2JSON).filter(e => e);
+
+                case "DIV":
+                case "FORM":
+                    return Array.from(elem.children).reduce((j, e) => { 
+                        let r = Form2JSON(e);
+                        if(r) j[e.getAttribute("name")] = r;
+                        return j;
+                        }, {});
+                
+                default: return null;
+            }
+        }
+
+        var poly
+        function selectPoly(event)
+        {
+            poly = event.target;
+            let polys = document.querySelectorAll("polygon");
+            document.querySelectorAll("textarea[name='coords']").forEach((e, i) => {
+                e.setAttribute("aria-selected", poly == e);
+                e.setAttribute("placeholder", poly == e ? "Clique na imagem para delimitar os pontos do polígono" : "");
+                polys[i].setAttribute("aria-selected", poly == e);
+            });
+        }
+
+        function onClick(e)
+        {
+            poly.value = poly.value + `${e.offsetX},${e.offsetY} `;
+            document.querySelector("polygon[aria-selected=true]")
+                .setAttribute("points", poly.value);
+            updateData(e);
+        }
+
+        function cloneBtn(event)
+        {
+            let elem = event.target;
+            let elems = Array.from(elem.parentNode.children).filter(e => {
+                    switch(e.tagName)
+                    {
+                        case "INPUT":
+                        case "TEXTAREA":
+                        case "SELECT":
+                        case "FIELDSET":
+                        case "DIV": return true;
+                    }
+                    return false;
+                }
+            );
+
+            let last = elems[elems.length - 1];
+            switch(elem.innerHTML)
+            {
+                case '+':
+                    let clone = last.cloneNode(true);
+                    clone.addEventListener("input", updateData)
+                    switch(clone.tagName)
+                    {
+                        case "SELECT": break;
+                        case "DIV":
+                            Array.from(clone.children).forEach(e => e.addEventListener("click", cloneBtn));
+                            break;
+                        default:
+                            clone.value = "";
+                            break;
+                    }
+                    elem.parentNode.insertBefore(clone, last.nextSibling);
+                    break;
+
+                case '−':
+                    if(elems.length != 1)
+                        last.remove();
+                    break;
+            }
+            updateData(event);
+        }
+
+        function downloadFile()
+        {
+            var elem = document.createElement('a');
+            elem.href ="data:application/json;charset=utf-8," + encodeURIComponent(document.querySelector("pre").innerHTML);
+            elem.target = "_blank";
+            elem.download = document.getElementById("title").value + ".json";
+            elem.click();
+        }
+
+    </script>
+</head>
+<body>
+    <div class="grid">
+        <header>
+            <h1 class="comicStyle"> Criador de Tirinhas </h1>
+        </header>
+        <nav><a href="../" class="comicStyle"> Voltar </a></nav>
+        <form action="javascript:downloadFile()" method="post">
+            <figure   id ="comicStrip" onclick="onClick(event)"> </figure>
+            <label    for="img"     > Arquivo: </label>
+            <input    id ="img"       name="img" type="file" accept="image/*" oninput="onLoadImgFile(event)">
+            <label    for="title"   > Título: </label>
+            <textarea id ="title"     name="title"></textarea>
+            <label    for="author"  > Autor: </label>
+            <textarea id ="author"    name="author"></textarea>
+            <label    for="alt"     > Texto Áudio Desc.: </label>
+            <textarea id ="alt"       name="alt" cols="60" rows="4" required></textarea>
+            <label    for="language"> Linguagem da Tirinha: </label>
+            <select   id ="language"  name="language" class="lang comicStyle"></select>
+            <label> Linguagens do Quiz: </label>
+            <fieldset name="langs">
+                <select class="lang comicStyle"></select>
+            </fieldset>
+            <label> Perguntas: </label>
+            <fieldset name="texts">
+                <div class="formobj">
+                    <label> Pergunta: </label>
+                    <textarea name="text" cols="60" rows="4" required></textarea>
+                    <label> Polígono: </label>
+                    <textarea name="coords" cols="60" onfocus="selectPoly(event)" onclick="selectPoly(event)"></textarea>
+                    <label> Respostas: </label>
+                    <div      name="answers" class="formobj">
+                        <label> Português: </label>
+                        <fieldset name="pt-BR">
+                            <textarea cols="60"></textarea>
+                            <textarea cols="60"></textarea>
+                            <textarea cols="60"></textarea>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+            <pre></pre>
+            <button class="comicStyle" type="submit"> Download </button>
+        </form>
+    </div>
+    <footer>
+        <article>por <strong>Arthur N. Guedes </strong></article>
+    </footer>
+</body>
+</html>

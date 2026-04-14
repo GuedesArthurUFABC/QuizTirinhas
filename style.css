@@ -1,0 +1,146 @@
+
+@keyframes strokeAnim {
+    from {stroke-dashoffset: 0;}
+    to   {stroke-dashoffset: 30;}
+}
+
+@keyframes rotateAnim {
+    25% { transform: rotate(3deg);}
+    50% { transform: rotate(-3deg);}
+}
+
+#comicStrip { position: relative; }
+#comicStrip img { position:relative; pointer-events: none; }
+#comicStrip svg { position:absolute; top:0; left:0; }
+
+#comicStrip svg polygon { fill: transparent; stroke-width: 4px; stroke-linejoin: round; }
+#comicStrip svg polygon[aria-selected="true" ] { stroke:green; stroke-width: 6px; }
+#comicStrip svg polygon[aria-selected="false"] { stroke:gray; cursor: pointer; stroke-dasharray:6 4; animation-name: strokeAnim; animation-duration: 2s; animation-iteration-count: infinite; animation-timing-function: linear;}
+#comicStrip figcaption { margin: -10px 0px 0px -20px; font-size: 26px; }
+#comicStrip figcaption h2 {margin: 0px; font-size: 26px; font-weight: 500;}
+
+#langSel > button { cursor: pointer; font-size: 22px; }
+.grid header { grid-area: header; }
+.grid header > h1 { margin-top: 10px; margin-bottom: 2px; margin-left: 30px; font-size: 40px; }
+.grid nav { grid-area: nav; }
+.grid main { grid-area: main; }
+.grid {
+    grid-template-areas:
+        "header header header"
+        "nav main .";
+    display: grid;
+    place-content: start;
+    grid-template-columns: 200px 700px 200px;
+    gap: 3px 25px;
+    justify-content: center;
+}
+
+@media (width >= 700px) {
+    .grid {
+    grid-template-areas:
+        "header"
+        "nav"
+        "main";
+    display: grid;
+    place-content: start;
+    grid-template-columns: 100%;
+    gap: 3px 25px;
+    justify-content: center;
+}
+}
+
+body {
+    font-family: "Balsamiq Sans", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    caret-color: transparent;
+    align-content: center;
+}
+
+nav a { font-size: 22px; display: block; margin-top: 8px; text-decoration: none; }
+nav h2 { margin-top: 4px; margin-bottom: 6px;}
+nav button { display: block; font-size: 22px; cursor: pointer; margin-top: 4px; margin-left: 25px; }
+
+input[type="text"] { font-size: 16px; border:2px solid #333333; border-radius: 3px;}
+form   { border: 2px solid black; border-radius: 5px; padding: 0px 40px; background-color: #f3ffff; box-shadow: 5px 5px 4px #00000060;}
+form h3 { margin: 0px 0px; font-weight: 700;}
+form > button { margin: 0px; cursor: pointer; }
+form label { margin-bottom: 0px;}
+form div.formobj, form button, form fieldset, form input, form textarea, form select { margin-bottom: 10px;}
+fieldset > button.comicStyle { margin-bottom: 0px; box-shadow: none; padding: 0px 8px; font-size: 16px; margin-left: -5px; margin-right: 5px; cursor: pointer; }
+form div[role="tabpanel"] > label { display: block;}
+form article{ margin-top: -20px; margin-left: auto; margin-right: -20px; right:0px; }
+form div[role="tabpanel"] > h3 { margin-top: 10px; margin-bottom: 10px; text-align: center; font-weight: 500; }
+form div.formobj {margin-left: 10px; margin-right: 10px;}
+
+figure img { box-shadow: 7px 7px 3px #00000060; width: 100%; }
+label  { display: block; }
+select { height: 40px; font-size: 20px; cursor: pointer; }
+footer { background-color: darkgray; color: black; width: 100%; position: fixed;  height: 20px; font-size: 20px; bottom: 0px; text-align:right; padding-right: 80px; }
+footer > article { margin-top: -6px;  text-shadow: 0px 2px white; }
+
+.comicStyle {
+    color: #333333;
+    padding: 0px 14px;
+    width: fit-content;
+    border: 2px solid black;
+    font-family: "Balsamiq Sans", sans-serif;
+    font-style: normal; 
+    font-weight: 500;
+    border-radius: 3px;
+    text-align: center;
+    background-color: #fff79a;
+    transform: rotate(-1deg);
+    box-shadow: 5px 5px 4px #00000060;
+    caret-color: transparent;
+}
+
+textarea[name=coords][aria-selected=true] { background-color: lightgreen;}
+
+form > button[type=submit], dialog > button { text-align: center; font-size: 24px; margin-bottom: 15px; cursor: pointer; }
+form > button[type=submit] { margin-top: 30px; }
+h1.comicStyle { padding: 0px 32px; }
+form label.comicStyle { transform: rotate(0deg); cursor: pointer; padding-top: 3px; padding-bottom: 3px; border: 3px dashed gray; }
+form label.comicStyle:has(input[type=radio]:checked) {
+    transition: font-size 0.3s, margin-bottom 1s, margin-top 1s;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    border: 3px solid black;
+    transform: rotate(2deg);
+}
+
+dialog {
+    position: absolute;
+    top: 50%; 
+    transform: translateY(-50%);
+}
+
+dialog.comicStyle {
+    width: 350px;
+    padding: 0px 0px;
+}
+dialog > h2 {
+    margin-top: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #00000018;
+}
+
+.comicStyle:hover {
+    animation-name: rotateAnim;
+    animation-duration: 0.3s;
+    animation-direction: alternate;
+}
+.comicStyle:focus, .comicStyle[aria-selected=true] {
+    animation-name: rotateAnim;
+    animation-duration: 0.3s;
+    animation-direction: alternate;
+    text-shadow: 1px 1px white;
+}
+
+:focus
+{
+    outline: 3px solid #ff00ff;
+    outline-style:dashed;
+}

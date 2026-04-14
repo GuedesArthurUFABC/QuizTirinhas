@@ -1,0 +1,68 @@
+{
+  "title": "Animatiras",
+  "author": "Jean Galvão",
+  "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ4jiTrwulr6JvJ7H2GTwO48ZUdTENwnQL3cY1UT608bSUEDPB12ptYHzGUYkVxLu2tM9axXQ6gHwiSaehpCeT4MIjvXu6xjPPLQfapv-GRcGWI5jFRd4UDYkRyWmv0wGpvH99ufs2wt8/s1600/Animatiras7.png",
+  "language": "pt-BR",
+  "texts": [
+    {
+      "text": "Meu pai desenhou um relógio igual ao dele pra mim!",
+      "coords": "0,57 0,3 200,3 200,42 181,50 97,51 73,59",
+      "answers": {
+        "en-US": [
+          "My dad drew a watch for me just like his!",
+          "My dad for me drew a watch like this!",
+          "My dad drew a clock for me just like his!",
+          "My dad for me drew a clock just like his!"
+        ]
+      }
+    },
+    {
+      "text": "O meu também!",
+      "coords": " 78,96 71,80 76,57 143,54  149,73 143,92 ",
+      "answers": {
+        "en-US": [
+          "Mine too!",
+          "My either!",
+          "My too!",
+          "Mine again!"
+        ]
+      }
+    },
+    {
+      "text": "Mas não tem nada aqui.",
+      "coords": " 228,54 221,36 235,5 366,4 374,20 367,47 342,60 237,61 ",
+      "answers": {
+        "en-US": [
+          "But there's nothing here.",
+          "But there's anything here.",
+          "But there's something here.",
+          "But there's none here."
+        ]
+      }
+    },
+    {
+      "text": "Ele vê as horas no celular.",
+      "coords": " 401,50 403,6 595,6 590,42 572,51 517,54 508,57 412,56 ",
+      "answers": {
+        "en-US": [
+          "He sees the time on the cellphone.",
+          "He watches the time on the cellphone.",
+          "He measures the time on the cellphone.",
+          "He times the time on the cellphone."
+        ]
+      }
+    },
+    {
+      "text": "Qual o humor da tirinha?",
+      "coords": "480,163 481,133 494,108 526,108 530,122 535,169 485,172 ",
+      "answers": {
+        "en-US": [
+          "Ele desenhou um celular ao invés do relógio pelo hábito do pai de ver as horas no celular.",
+          "Ele tenhou desenhar um relógio mas não sabia como.",
+          "O relógio do pai dele se parece com um celular.",
+          "O pai dele não sabe ver as horas no relógio."
+        ]
+      }
+    }
+  ]
+}

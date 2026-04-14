@@ -1,0 +1,80 @@
+{
+    "title": "Tirinha 1",
+    "author": "Jean Galvão",
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ4jiTrwulr6JvJ7H2GTwO48ZUdTENwnQL3cY1UT608bSUEDPB12ptYHzGUYkVxLu2tM9axXQ6gHwiSaehpCeT4MIjvXu6xjPPLQfapv-GRcGWI5jFRd4UDYkRyWmv0wGpvH99ufs2wt8/s1600/Animatiras7.png",
+    "language":"pt-BR",
+    "texts":[
+        {
+            "text": "Meu pai desenhou um relógio igual ao dele pra mim!",
+            "coords": "3,4 4,58 73,57 191,51 202,43 201,4",
+            "answers":{
+                "en-US":[
+                    "My dad drew a watch for me just like his!",
+                    "My dad for me drew a watch like this!",
+                    "My dad drew a clock for me just like his!",
+                    "My dad for me drew a clock just like his!"
+                ],
+                "libras":[
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/exatoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>"
+                ]
+            }
+        },
+        {
+            "text": "O meu também!",
+            "coords": "72,55 68,66 66,80 74,96 82,98 119,98 129,97 146,91 151,77 151,77 144,53 133,49 87,50 76,52",
+            "answers":{
+                "en-US":[
+                    "Mine too!",
+                    "My either!",
+                    "My too!",
+                    "Mine again!"
+                ],
+                "libras":[
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/exatoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>"
+                ]
+            }
+        },
+        {
+            "text": "Mas não tem nada aqui.",
+            "coords": "",
+            "answers":{
+                "en-US":[
+                    "But there's nothing here.",
+                    "But there's anything here.",
+                    "But there's something here.",
+                    "But there's none here."
+                ],
+                "libras":[
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/exatoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>"
+                ]
+            }
+        },
+        {
+            "text": "Ele vê as horas no celular.",
+            "coords": "",
+            "answers":{
+                "en-US":[
+                    "He sees the time on the cellphone.",
+                    "He watches the time on the cellphone.",
+                    "He measures the time on the cellphone.",
+                    "He times the time on the cellphone."
+                ],
+                "libras":[
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/exatoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>",
+                    "<video src='https://dicionario.ines.gov.br/public/media/palavras/videos/erradoSm_Prog001.mp4' muted autoplay loop/>"
+                ]
+            }
+        }
+    ]
+}
